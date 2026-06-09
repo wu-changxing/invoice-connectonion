@@ -1,0 +1,51 @@
+{
+  "issuer": {
+    "companyName": "DELIVERY LAB PTY LTD",
+    "abn": "ABN 10 101 010 101",
+    "acn": "ACN 101 010 101",
+    "businessDescription": "Software Delivery Services",
+    "addressLine1": "200 Release Avenue",
+    "addressLine2": "Brisbane QLD 4000",
+    "contactLine": "billing@deliverylab.dev",
+    "bankDetails": {
+      "accountName": "DELIVERY LAB PTY LTD",
+      "bank": "Build Bank",
+      "bsb": "777888",
+      "account": "999000111"
+    },
+    "paymentLink": "https://deliverylab.dev/pay",
+    "footerText": "Built for repeatable delivery"
+  },
+  "invoice": {
+    "invoiceNumber": "INV-PROJECT-0001",
+    "date": "12 Aug 2026",
+    "dueDate": "19 Aug 2026",
+    "poNumber": "PO-PROJECT-77",
+    "billTo": {
+      "company": "Project Client Pty Ltd",
+      "abn": "ABN 22 333 444 555",
+      "attention": "Operations"
+    },
+    "items": [
+      {
+        "description": "Project Deposit",
+        "unitPrice": 1000,
+        "quantity": 1,
+        "amount": 1000
+      }
+    ],
+    "subtotal": 1000,
+    "gstAmount": 100,
+    "total": 1100,
+    "totalLabel": "Deposit Due",
+    "paymentTerms": [
+      "Deposit due on receipt"
+    ],
+    "projectNote": "Refundable before kickoff",
+    "projectSubtotal": 5000,
+    "projectGstAmount": 500,
+    "projectTotal": 5500,
+    "remainingBalance": 4400,
+    "gst": "GST (10%)"
+  }
+}

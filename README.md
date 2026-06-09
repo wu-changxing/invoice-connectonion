@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# invoice-connectonion
 
-## Getting Started
+Generate invoice PDFs from local JSON config files.
 
-First, run the development server:
+## Install
+
+```bash
+npm install -g invoice-connectonion
+```
+
+## Quick start
+
+1. Copy the example config:
+
+```bash
+cp examples/invoice.config.example.json invoice.config.local.json
+cp .env.example .env.local
+```
+
+2. Edit `invoice.config.local.json` with your private issuer and invoice data.
+
+3. Generate a PDF into the current directory:
+
+```bash
+invoice-pdf
+```
+
+You can also choose the output filename:
+
+```bash
+invoice-pdf my-invoice.pdf
+```
+
+## Config
+
+The CLI reads `.env.local` and `.env` from the directory where you run the command.
+
+Supported variable:
+
+```bash
+INVOICE_CONFIG_FILE=./invoice.config.local.json
+```
+
+If `INVOICE_CONFIG_FILE` is not set, the CLI looks for:
+
+1. `./invoice.config.local.json`
+2. `./invoice.config.json`
+3. the bundled example config
+
+## Local app
+
+Preview the invoice in the browser:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Download route:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+/api/invoice.pdf
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Verification
 
-## Learn More
+Before publish, run the full check:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run verify:release
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This does two things:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Builds the Next.js app.
+2. Generates fixture PDFs and verifies extracted text from each one.
 
-## Deploy on Vercel
+There is also a daily GitHub Actions workflow in `.github/workflows/verify.yml`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Publish
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can publish directly from GitHub Actions instead of publishing from your local machine.
+
+1. Add an `NPM_TOKEN` repository secret with publish access to npm.
+2. Push a tag like `v0.1.0`, or trigger `.github/workflows/publish.yml` manually.
+3. The workflow will run `npm run verify:release` before `npm publish --access public`.
+
+If you want to publish from your machine instead:
+
+```bash
+npm publish --access public
+```
+
+For scoped packages, npm requires `--access public` on first publish.

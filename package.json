@@ -1,27 +1,51 @@
 {
   "name": "invoice-connectonion",
   "version": "0.1.0",
-  "private": true,
+  "description": "CLI and local app for generating invoice PDFs from local JSON config files.",
+  "license": "MIT",
+  "bin": {
+    "invoice-pdf": "invoice-pdf"
+  },
+  "files": [
+    "invoice-pdf",
+    "scripts/generate-invoice-pdf.tsx",
+    "src/components/InvoicePDF.tsx",
+    "src/lib/invoice-config.ts",
+    "src/lib/invoice-schema.ts",
+    "examples/invoice.config.example.json",
+    ".env.example"
+  ],
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "pdf": "./invoice-pdf",
+    "test:fixtures": "node --import tsx ./scripts/verify-fixtures.tsx",
+    "verify:release": "npm run build && npm run test:fixtures",
+    "prepublishOnly": "npm run verify:release"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.3.0",
+    "dotenv": "^17.4.2",
+    "next": "15.4.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.4.1"
+    "tsx": "^4.22.4"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.4.1",
-    "@eslint/eslintrc": "^3"
+    "playwright": "^1.60.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

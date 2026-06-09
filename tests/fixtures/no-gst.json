@@ -1,0 +1,40 @@
+{
+  "issuer": {
+    "companyName": "SOLE MAKER",
+    "abn": "ABN 99 888 777 666",
+    "businessDescription": "Independent Contractor",
+    "addressLine1": "50 Sample Road",
+    "addressLine2": "Melbourne VIC 3000",
+    "contactLine": "maker@example.com",
+    "bankDetails": {
+      "accountName": "SOLE MAKER",
+      "bank": "Community Bank",
+      "bsb": "333444",
+      "account": "555666777"
+    },
+    "footerText": "Thanks for working with us"
+  },
+  "invoice": {
+    "invoiceNumber": "INV-NOGST-0001",
+    "date": "1 Jul 2026",
+    "dueDate": "8 Jul 2026",
+    "poNumber": "PO-NOGST-01",
+    "billTo": {
+      "company": "No GST Client",
+      "attention": "Founder"
+    },
+    "items": [
+      {
+        "description": "Consulting Session",
+        "unitPrice": 300,
+        "quantity": 1,
+        "amount": 300
+      }
+    ],
+    "total": 300,
+    "paymentTerms": [
+      "Due in 7 days"
+    ],
+    "gst": "GST (not registered)"
+  }
+}
