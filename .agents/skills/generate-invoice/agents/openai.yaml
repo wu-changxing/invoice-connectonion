@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Invoice"
+  short_description: "Generate and validate branded invoice PDFs"
+  default_prompt: "Use $generate-invoice to create a validated invoice PDF for this customer."

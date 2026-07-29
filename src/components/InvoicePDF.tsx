@@ -306,7 +306,15 @@ interface InvoicePDFProps {
   data: InvoiceConfig;
 }
 
-const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
+const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => {
+  const currencySymbol = data.invoice.currencySymbol || '$';
+  const currencyCode = data.invoice.currencyCode || 'AUD';
+  const money = (amount: number) =>
+    `${currencySymbol}${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const documentTitle = data.invoice.documentTitle || 'TAX INVOICE';
+  const titleLines = documentTitle.split(' ');
+
+  return (
   <Document>
     <Page size="A4" style={styles.page}>
       <View style={styles.container}>
@@ -330,8 +338,9 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
             ) : null}
           </View>
           <View style={styles.invoiceTitle}>
-            <Text style={styles.invoiceHeader}>TAX</Text>
-            <Text style={styles.invoiceHeader}>INVOICE</Text>
+            {titleLines.map((line) => (
+              <Text key={line} style={styles.invoiceHeader}>{line}</Text>
+            ))}
             <Text style={styles.invoiceDetails}>#{data.invoice.invoiceNumber}</Text>
           </View>
         </View>
@@ -348,6 +357,7 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
               <Text style={styles.billToText}>
                 {data.invoice.billTo.company}{'\n'}
                 {data.invoice.billTo.abn || ''}{'\n'}
+                {data.invoice.billTo.address || ''}{'\n'}
                 Attn: {data.invoice.billTo.attention}
               </Text>
             </View>
@@ -371,11 +381,11 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
               <View key={index} style={styles.tableRow}>
                 <Text style={styles.descriptionCell}>{item.description}</Text>
                 <Text style={[styles.priceCell, ...(item.amount === 0 ? [{ color: '#6b7280' }] : [])]}>
-                  ${item.unitPrice.toFixed(2)}
+                  {money(item.unitPrice)}
                 </Text>
                 <Text style={styles.quantityCell}>{item.quantity}</Text>
                 <Text style={[styles.amountCell, ...(item.amount === 0 ? [{ color: '#059669', fontWeight: 'bold', fontSize: 12, fontFamily: 'Helvetica-Bold' }] : [])]}>
-                  {item.amount === 0 ? 'FREE' : `$${item.amount.toFixed(2)}`}
+                  {item.amount === 0 ? 'FREE' : money(item.amount)}
                 </Text>
               </View>
             ))}
@@ -383,11 +393,11 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
               <>
                 <View style={[styles.tableRow, { backgroundColor: '#f9fafb', borderBottomWidth: 1 }]}>
                   <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#4b5563', fontFamily: 'Helvetica' }]}>Subtotal</Text>
-                  <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>${data.invoice.subtotal.toFixed(2)}</Text>
+                  <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>{money(data.invoice.subtotal)}</Text>
                 </View>
                 <View style={[styles.tableRow, { backgroundColor: '#f3f4f6', borderBottomWidth: 1, paddingVertical: 12 }]}>
                   <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#6b7280', fontFamily: 'Helvetica' }]}>Tax / {data.invoice.gst}</Text>
-                  <Text style={[styles.amountCell, { fontWeight: 'normal', fontSize: 11, color: '#6b7280' }]}>${data.invoice.gstAmount.toFixed(2)}</Text>
+                  <Text style={[styles.amountCell, { fontWeight: 'normal', fontSize: 11, color: '#6b7280' }]}>{money(data.invoice.gstAmount)}</Text>
                 </View>
               </>
             ) : (
@@ -399,30 +409,30 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
             {data.invoice.remainingBalance !== undefined ? (
               <View style={[styles.tableRow, { backgroundColor: '#f9fafb', borderBottomWidth: 1, paddingVertical: 12 }]}>
                 <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#4b5563', fontFamily: 'Helvetica' }]}>Remaining Balance Due After Delivery</Text>
-                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>${data.invoice.remainingBalance.toFixed(2)}</Text>
+                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>{money(data.invoice.remainingBalance)}</Text>
               </View>
             ) : null}
             {data.invoice.projectSubtotal !== undefined ? (
               <View style={[styles.tableRow, { backgroundColor: '#f9fafb', borderBottomWidth: 1, paddingVertical: 12 }]}>
                 <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#4b5563', fontFamily: 'Helvetica' }]}>Total Project Value (ex GST)</Text>
-                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>${data.invoice.projectSubtotal.toFixed(2)}</Text>
+                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>{money(data.invoice.projectSubtotal)}</Text>
               </View>
             ) : null}
             {data.invoice.projectGstAmount !== undefined ? (
               <View style={[styles.tableRow, { backgroundColor: '#f3f4f6', borderBottomWidth: 1, paddingVertical: 12 }]}>
                 <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#6b7280', fontFamily: 'Helvetica' }]}>Project GST (10%)</Text>
-                <Text style={[styles.amountCell, { fontWeight: 'normal', fontSize: 11, color: '#6b7280' }]}>${data.invoice.projectGstAmount.toFixed(2)}</Text>
+                <Text style={[styles.amountCell, { fontWeight: 'normal', fontSize: 11, color: '#6b7280' }]}>{money(data.invoice.projectGstAmount)}</Text>
               </View>
             ) : null}
             {data.invoice.projectTotal !== undefined ? (
               <View style={[styles.tableRow, { backgroundColor: '#f9fafb', borderBottomWidth: 1, paddingVertical: 12 }]}>
                 <Text style={[styles.descriptionCell, { fontWeight: 'normal', fontSize: 11, flex: 6.2, color: '#4b5563', fontFamily: 'Helvetica' }]}>Total Project Value (inc GST)</Text>
-                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>${data.invoice.projectTotal.toFixed(2)}</Text>
+                <Text style={[styles.amountCell, { fontWeight: 'bold', fontSize: 11, color: '#1f2937' }]}>{money(data.invoice.projectTotal)}</Text>
               </View>
             ) : null}
             <View style={styles.totalRow}>
               <Text style={styles.totalLabel}>{data.invoice.totalLabel || 'Amount Due'}</Text>
-              <Text style={styles.totalAmount}>${data.invoice.total.toFixed(2)}</Text>
+              <Text style={styles.totalAmount}>{money(data.invoice.total)}</Text>
             </View>
           </View>
 
@@ -439,7 +449,7 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
             </View>
             <View style={styles.paymentTerms}>
               <Text style={styles.sectionTitle}>Payment Terms</Text>
-              {(data.invoice.paymentTerms || [`Due: $${data.invoice.total.toFixed(2)}`]).map((term, index) => (
+              {(data.invoice.paymentTerms || [`Due: ${money(data.invoice.total)} ${currencyCode}`]).map((term, index) => (
                 <Text key={index} style={styles.paymentTermsText}>{term}</Text>
               ))}
               <Text style={styles.paymentTermsText}>Reference: {data.invoice.invoiceNumber}</Text>
@@ -462,6 +472,7 @@ const InvoicePDF: React.FC<InvoicePDFProps> = ({ data }) => (
       </View>
     </Page>
   </Document>
-);
+  );
+};
 
 export default InvoicePDF;

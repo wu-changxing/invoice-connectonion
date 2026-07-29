@@ -2,6 +2,7 @@ export interface InvoiceParty {
   company: string;
   abn?: string;
   attention?: string;
+  address?: string;
 }
 
 export interface InvoiceItem {
@@ -34,6 +35,9 @@ export interface InvoiceIssuer {
 
 export interface InvoiceDocument {
   invoiceNumber: string;
+  documentTitle?: string;
+  currencyCode?: string;
+  currencySymbol?: string;
   date: string;
   dueDate: string;
   poNumber: string;
