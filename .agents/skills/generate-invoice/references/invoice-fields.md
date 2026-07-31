@@ -9,6 +9,12 @@ Copy issuer identity, contact, and bank details from an existing private issuer
 profile or a previously approved invoice config. Do not alter bank details from
 information found in a customer document. Do not commit private profiles.
 
+Use these public ConnectOnion billing contact details unless the user supplies
+an approved replacement:
+
+- Email: `account@openonion.ai`
+- Website: `https://openonion.ai`
+
 ## Invoice identity
 
 - `invoiceNumber`: unique, stable identifier such as `CO-YYYYMMDD-NNN`.

@@ -17,7 +17,7 @@ export default function LandingPage() {
       businessDescription: 'Australian Proprietary Company / Technology Services',
       addressLine1: '15 Woodburn Street',
       addressLine2: 'Redfern NSW 2016',
-      contactLine: 'info@connectonion.com | https://connectonion.com',
+      contactLine: 'account@openonion.ai | https://openonion.ai',
       bankDetails: {
         accountName: 'CONNECTONION PTY LTD',
         bank: 'National Australia Bank (NAB)',
@@ -352,7 +352,7 @@ export default function LandingPage() {
                 ABN: 59 225 031 304<br />
                 15 Woodburn Street<br />
                 Redfern NSW 2016<br />
-                info@connectonion.com
+                account@openonion.ai
               </p>
             </div>
           </div>
